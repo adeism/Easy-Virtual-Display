@@ -109,6 +109,21 @@ npm run tauri:build
 
 This fetches the driver installer (checked against a pinned SHA-256), publishes the .NET host, and produces an NSIS installer that bundles the renderer, the Rust shell, and the driver.
 
+### Build with the PowerShell script
+
+`scripts/build-exe.ps1` wraps the same pipeline with prerequisite checks, a clean option, and a printed artifact path + SHA-256. Double-clicking `scripts/build-exe.cmd` runs it with the execution policy bypassed for that process only.
+
+```powershell
+.\scripts\build-exe.ps1                      # NSIS installer (default)
+.\scripts\build-exe.ps1 -Mode Portable       # bare exe + resources, zipped under dist\portable
+.\scripts\build-exe.ps1 -Mode HostOnly       # only EasyVirtualDisplay.Host.exe (evdctl / JSON-RPC)
+.\scripts\build-exe.ps1 -Mode Check          # verify toolchains and version files, build nothing
+.\scripts\build-exe.ps1 -Clean -OpenFolder   # clean output, build, open the result folder
+.\scripts\build-exe.ps1 -SelfContained       # bundle the .NET runtime into the native host
+```
+
+Requires Windows, Node.js, the Rust toolchain, and the .NET 8 SDK; no administrator rights are needed to build.
+
 ## Repository
 
 - GitHub: https://github.com/KtzeAbyss/Easy-Virtual-Display
